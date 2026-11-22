@@ -1072,17 +1072,20 @@ var DEFAULT_LINKS=[
  ['cusmo','미팅지 · 대상자용','첫 만남을 위한 미팅 도구','https://firstmeetingcosmos.vercel.app/'],
  ['cusmo','미팅지 · 주관자용','진행자를 위한 전용 가이드','https://meetingcosmos.vercel.app/'],
  ['check','합자폼','합자 점검 연결 폼','https://smore.im/form/ThCf0Pa8lf'],
- ['utopia','COSMO 한글날 이벤트','COSMO 한글날 이벤트 페이지','https://cusmo-hangeul-vercel-final.vercel.app/'],
+ ['utopia','COSMO 한글날 이벤트','COSMO 한글날 이벤트 페이지','https://cusmo-hangeul-vercel-final.vercel.app/','COSMO'],
  ['word','사도바울(복음방)','성경에서 삶으로 이어지는 배움','https://paul-vercel-1.vercel.app/#1','복음방'],
  ['ai','ChatGPT','질문 · 글쓰기 · 기획 · 자료 분석','https://chatgpt.com/'],
  ['ai','Gemini','문서 · 이미지 · 아이디어 탐색','https://gemini.google.com/'],
  ['game','다음 만남을 성사시켜라!(RP연습)','다음 만남을 이어가는 RP 연습 게임','https://next-meet-rp-game-vercel-2.vercel.app/'],
  ['game','신앙 마피아','참여자와 함께 진행하는 추리 게임','https://faithmafiavercel.vercel.app/'],
  ['word','양자학 개론','사과 한 알 속으로 떠나는 구역 예배 수업','https://powers-of-ten-1.vercel.app/','구역 예배'],
- ['word','시온 수료시험 연습장','수료 시험 답안을 토씨까지 연습','https://sion-graduation-practice.vercel.app/','시험']
+ ['word','시온 수료시험 연습장','수료 시험 답안을 토씨까지 연습','https://sion-graduation-practice.vercel.app/','시험'],
+ ['utopia','DJ 양말 뽑기','랜덤 양말 캡슐 뽑기 응모','https://sock-delta.vercel.app/','Sock'],
+ ['check','명단 점검 · 1지역 2팀','명단 대조 툴 · 입장 비밀번호 0314','https://check-ten-mu.vercel.app/'],
+ ['check','미예 점검 명단','NOVA AGENT · 점검 명단','https://1n-gold.vercel.app/']
 ].map(function(a,i){var o={id:'b'+i,cat:a[0],title:a[1],desc:a[2],url:a[3],builtin:true,hidden:false};if(a[4])o.group=a[4];return o});
 /* groups shown as small sub-headings inside a space (말씀 광장: 복음방 → 구역 예배 → 시험) */
-var GROUPS={word:['복음방','구역 예배','시험']};
+var GROUPS={word:['복음방','구역 예배','시험'],utopia:['COSMO','Sock']};
 var LINK_KEY='djcustom-links-v57';
 /* built-in links whose old address/name were replaced: update saved copies the visitor hasn't edited */
 var LINK_PATCH={b4:{oldUrl:['https://people-space-enneagram-print-green-lime.vercel.app/','https://people-space-earth-trip.vercel.app/'],oldTitle:['사람과 공간 간의 관계 통계용','사람과 공간 · 지구 여행']}};
