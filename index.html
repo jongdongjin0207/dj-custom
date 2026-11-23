@@ -685,6 +685,25 @@ html.playing{overflow:hidden}
 .vol-sheet .vol-range{flex:1;width:auto;height:28px}
 .vol-n{min-width:2.4em;text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:600}
 @media (max-width:760px){.music{margin-right:6px;padding-right:0;background:transparent}.music .music-btn{background:rgba(15,22,38,.78)}.music .vol-range{display:none}}
+/* password prompt for locked links */
+.links .lk{width:13px;height:13px;margin-left:7px;vertical-align:-1px;color:var(--accent)}
+html.pw-on{overflow:hidden}
+.pw-dlg{position:fixed;inset:0;z-index:180;display:grid;place-items:center;padding:20px}
+.pw-dlg[hidden]{display:none}
+.pw-bg{position:absolute;inset:0;background:rgba(6,10,20,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pw-card{position:relative;width:min(380px,100%);padding:28px 24px 24px;border-radius:18px;background:var(--night-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);display:grid;gap:10px;animation:pwIn 260ms var(--ease-out,ease-out)}
+@keyframes pwIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.pw-x{position:absolute;top:10px;right:10px}
+.pw-k{font-size:12.5px;font-weight:700;color:var(--accent)}
+.pw-card h2{font-size:20px;line-height:1.3;padding-right:36px}
+.pw-card input{height:50px;margin-top:6px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:var(--ink);font-size:18px;letter-spacing:.2em;outline:none}
+.pw-card input::placeholder{letter-spacing:0;font-size:14px;color:var(--ink-3)}
+.pw-card input:focus{border-color:var(--accent)}
+.pw-msg{min-height:1.3em;font-size:13px;color:#ff8f8f}
+.pw-go{height:46px;border-radius:999px;background:var(--accent);color:#0b1020;font-weight:800}
+.pw-dlg.bad .pw-card{animation:pwShake 360ms}
+@keyframes pwShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.pw-card,.pw-dlg.bad .pw-card{animation:none}}
 </style>
 </head>
 <body class="on-home">
@@ -763,6 +782,17 @@ html.playing{overflow:hidden}
   </div>
 </div>
 
+<div class="pw-dlg" id="pwDlg" hidden>
+  <div class="pw-bg" data-close-pw></div>
+  <form class="pw-card" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwTitle" autocomplete="off">
+    <button type="button" class="icon-btn pw-x" data-close-pw aria-label="닫기"><svg class="ico"><use href="#i-x"/></svg></button>
+    <p class="pw-k">비밀번호가 필요한 링크</p>
+    <h2 id="pwTitle">잠긴 링크</h2>
+    <input id="pwInput" type="password" inputmode="numeric" placeholder="비밀번호 입력 후 Enter" aria-label="비밀번호" autocomplete="off">
+    <p class="pw-msg" id="pwMsg" role="alert"></p>
+    <button type="submit" class="pw-go">들어가기</button>
+  </form>
+</div>
 <main id="main">
 <!-- ================= HOME ================= -->
 <section class="page active" id="page-home" data-page="home">
@@ -1061,6 +1091,9 @@ var CATS=[
  {id:'game',label:'게임',img:'promo-game',alt:'책 위에 게임 세계가 펼쳐진 게임 일러스트',h:'같이 웃고, 추리하고, 가까워지는 시간.',p:'혼자 보는 화면을 넘어 함께 이야기하고 선택하며 즐기는 플레이. DJ CUSTOM에서 만든 게임을 바로 시작해보세요.',tags:'커뮤니티게임 · 신앙마피아 · 함께하는 시간'},
  {id:'etc',label:'기타',img:'archive-link-manager',alt:'자료와 연결 아이콘이 떠 있는 자료실 관리 일러스트',h:'기타',p:'어느 공간에도 꼭 맞지 않는 링크를 모아 둡니다.',tags:'',optional:true}
 ];
+/* links that ask for a password before opening: url → fingerprint of the password (the number itself is not written here) */
+var LOCKS={'https://check-ten-mu.vercel.app/':'yhuzfn'};
+function pwHash(v){var h=5381;v=String(v);for(var i=0;i<v.length;i++)h=((h*33)^v.charCodeAt(i))>>>0;return h.toString(36)}
 var DEFAULT_LINKS=[
  ['paper','청주대 논문','청주대학교 연구 자료','https://cheongjupaper.vercel.app/'],
  ['paper','서원대 논문','서원대학교 연구 자료','https://02seowonpaper.vercel.app/'],
@@ -1081,9 +1114,9 @@ var DEFAULT_LINKS=[
  ['word','양자학 개론','사과 한 알 속으로 떠나는 구역 예배 수업','https://powers-of-ten-1.vercel.app/','구역 예배'],
  ['word','시온 수료시험 연습장','수료 시험 답안을 토씨까지 연습','https://sion-graduation-practice.vercel.app/','시험'],
  ['utopia','DJ 양말 뽑기','랜덤 양말 캡슐 뽑기 응모','https://sock-delta.vercel.app/','Sock'],
- ['check','명단 점검 · 1지역 2팀','명단 대조 툴 · 입장 비밀번호 0314','https://check-ten-mu.vercel.app/'],
+ ['check','명단 점검 · 1지역 2팀','1지역 2팀 명단 대조 툴','https://check-ten-mu.vercel.app/'],
  ['check','미예 점검 명단','NOVA AGENT · 점검 명단','https://1n-gold.vercel.app/']
-].map(function(a,i){var o={id:'b'+i,cat:a[0],title:a[1],desc:a[2],url:a[3],builtin:true,hidden:false};if(a[4])o.group=a[4];return o});
+].map(function(a,i){var o={id:'b'+i,cat:a[0],title:a[1],desc:a[2],url:a[3],builtin:true,hidden:false};if(a[4])o.group=a[4];if(LOCKS[a[3]])o.lock=LOCKS[a[3]];return o});
 /* groups shown as small sub-headings inside a space (말씀 광장: 복음방 → 구역 예배 → 시험) */
 var GROUPS={word:['복음방','구역 예배','시험'],utopia:['COSMO','Sock']};
 var LINK_KEY='djcustom-links-v57';
@@ -1101,6 +1134,7 @@ function loadLinks(){
       var pt=LINK_PATCH[s.id];
       if(pt){if(pt.oldUrl.indexOf(s.url)>=0){s.url=d.url;s.desc=d.desc}if(pt.oldTitle.indexOf(s.title)>=0)s.title=d.title}
       if(d.group&&s.cat===d.cat)s.group=d.group;
+      if(d.lock){s.lock=d.lock;if(/0314/.test(s.desc||''))s.desc=d.desc}else delete s.lock;
     });
     return saved;
   }
@@ -1204,7 +1238,7 @@ function revealScan(){
 
 /* ---------- Library ---------- */
 function catLinks(c,includeHidden){return LINKS.filter(function(l){return l.cat===c&&(includeHidden||!l.hidden)})}
-function linkLI(l){return '<li class="rv"><a href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.title)+(l.builtin?'':'<em>직접 추가</em>')+'</b><span>'+esc(l.desc||'직접 등록한 링크입니다.')+'</span></span><svg class="ico go"><use href="#i-out"/></svg></a></li>'}
+function linkLI(l){return '<li class="rv"><a href="'+esc(l.url)+'" target="_blank" rel="noopener"'+(l.lock?' data-lock="'+esc(l.lock)+'" data-title="'+esc(l.title)+'"':'')+'><span><b>'+esc(l.title)+(l.lock?'<svg class="ico lk" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>':'')+(l.builtin?'':'<em>직접 추가</em>')+'</b><span>'+esc(l.desc||'직접 등록한 링크입니다.')+'</span></span><svg class="ico go"><use href="#i-out"/></svg></a></li>'}
 function linkLists(cat,ls){
   var gs=GROUPS[cat];if(!gs)return '<ul class="links">'+ls.map(linkLI).join('')+'</ul>';
   var out='';gs.concat(['']).forEach(function(g){
@@ -1334,6 +1368,19 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-copy
   arm();
   if(/[?&]debug/.test(location.search))window.DJMUSIC={au:function(){return au},gain:function(){return gain?gain.gain.value:au&&au.volume},vol:function(){return vol}};
   ui()})();
+
+/* ---------- Locked links: a click asks for the password, the right one opens the page in a new tab ---------- */
+(function(){
+  var dlg=$('#pwDlg');if(!dlg)return;var inp=$('#pwInput'),msg=$('#pwMsg'),cur=null,back=null;
+  function close(){dlg.hidden=true;document.documentElement.classList.remove('pw-on');cur=null;if(back&&back.focus)back.focus({preventScroll:true})}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[data-lock]');if(!a)return;e.preventDefault();
+    cur=a;back=a;$('#pwTitle').textContent=a.dataset.title||'잠긴 링크';msg.textContent='';inp.value='';dlg.classList.remove('bad');dlg.hidden=false;document.documentElement.classList.add('pw-on');setTimeout(function(){inp.focus()},30)});
+  $('#pwForm').addEventListener('submit',function(e){e.preventDefault();if(!cur)return;
+    if(pwHash(inp.value.trim())===cur.dataset.lock){var url=cur.href;close();var w=window.open(url,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=url}
+    else{msg.textContent='비밀번호가 맞지 않아요.';dlg.classList.remove('bad');void dlg.offsetWidth;dlg.classList.add('bad');inp.select()}});
+  $$('[data-close-pw]').forEach(function(b){b.addEventListener('click',close)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden)close()});
+})();
 
 /* ---------- Site gate: 144000 before anything opens ---------- */
 (function(){
