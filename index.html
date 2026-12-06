@@ -1095,17 +1095,17 @@ var CATS=[
 var LOCKS={'https://check-ten-mu.vercel.app/':'yhuzfn'};
 function pwHash(v){var h=5381;v=String(v);for(var i=0;i<v.length;i++)h=((h*33)^v.charCodeAt(i))>>>0;return h.toString(36)}
 var DEFAULT_LINKS=[
- ['paper','청주대 논문','청주대학교 연구 자료','https://cheongjupaper.vercel.app/'],
- ['paper','서원대 논문','서원대학교 연구 자료','https://02seowonpaper.vercel.app/'],
- ['paper','충북대 논문','충북대학교 연구 자료','https://01chungbukpaper.vercel.app/'],
- ['paper','사람의 선택이, 하나의 풍경이 됩니다','사람과 공간 1차 연구','https://people-space-landscape-mbti-vercel.vercel.app/'],
- ['paper','사람과 공간 · 연구용 검사','사람과 공간 2차 연구 · 연구용 검사','https://people-space-earth-trip-1.vercel.app/'],
- ['cusmo','CUSMØ Instagram','새로운 작업과 감성 콘텐츠','https://www.instagram.com/cusmo_dj?stkn=dHpnZTFjOGg5bWRp'],
- ['cusmo','CUSMØ 전용 홈페이지','프로젝트의 이야기와 작업','https://cusmo-studio-jyeon.vercel.app/'],
- ['cusmo','미팅지 · 대상자용','첫 만남을 위한 미팅 도구','https://firstmeetingcosmos.vercel.app/'],
- ['cusmo','미팅지 · 주관자용','진행자를 위한 전용 가이드','https://meetingcosmos.vercel.app/'],
- ['check','합자폼','합자 점검 연결 폼','https://smore.im/form/ThCf0Pa8lf'],
- ['utopia','COSMO 한글날 이벤트','COSMO 한글날 이벤트 페이지','https://cusmo-hangeul-vercel-final.vercel.app/','COSMO'],
+ ['paper','청주대 논문','청주대학교 연구 자료','https://cheongjupaper.vercel.app/','노방'],
+ ['paper','서원대 논문','서원대학교 연구 자료','https://02seowonpaper.vercel.app/','노방'],
+ ['paper','충북대 논문','충북대학교 연구 자료','https://01chungbukpaper.vercel.app/','노방'],
+ ['paper','사람의 선택이, 하나의 풍경이 됩니다','사람과 공간 1차 연구','https://people-space-landscape-mbti-vercel.vercel.app/','1차'],
+ ['paper','사람과 공간 · 연구용 검사','사람과 공간 2차 연구 · 연구용 검사','https://people-space-earth-trip-1.vercel.app/','2차'],
+ ['cusmo','CUSMØ Instagram','새로운 작업과 감성 콘텐츠','https://www.instagram.com/cusmo_dj?stkn=dHpnZTFjOGg5bWRp','노방'],
+ ['cusmo','CUSMØ 전용 홈페이지','프로젝트의 이야기와 작업','https://cusmo-studio-jyeon.vercel.app/','노방'],
+ ['cusmo','미팅지 · 대상자용','첫 만남을 위한 미팅 도구','https://firstmeetingcosmos.vercel.app/','1차'],
+ ['cusmo','미팅지 · 주관자용','진행자를 위한 전용 가이드','https://meetingcosmos.vercel.app/','1차'],
+ ['check','합자폼','합자 점검 연결 폼','https://smore.im/form/ThCf0Pa8lf','합자폼'],
+ ['cusmo','COSMO 한글날 이벤트','COSMO 한글날 이벤트 페이지','https://cusmo-hangeul-vercel-final.vercel.app/','노방'],
  ['word','사도바울(복음방)','성경에서 삶으로 이어지는 배움','https://paul-vercel-1.vercel.app/#1','복음방'],
  ['ai','ChatGPT','질문 · 글쓰기 · 기획 · 자료 분석','https://chatgpt.com/'],
  ['ai','Gemini','문서 · 이미지 · 아이디어 탐색','https://gemini.google.com/'],
@@ -1114,11 +1114,14 @@ var DEFAULT_LINKS=[
  ['word','양자학 개론','사과 한 알 속으로 떠나는 구역 예배 수업','https://powers-of-ten-1.vercel.app/','구역 예배'],
  ['word','시온 수료시험 연습장','수료 시험 답안을 토씨까지 연습','https://sion-graduation-practice.vercel.app/','시험'],
  ['utopia','DJ 양말 뽑기','랜덤 양말 캡슐 뽑기 응모','https://sock-delta.vercel.app/','Sock'],
- ['check','명단 점검 · 1지역 2팀','1지역 2팀 명단 대조 툴','https://check-ten-mu.vercel.app/'],
- ['check','미예 점검 명단','NOVA AGENT · 점검 명단','https://1n-gold.vercel.app/']
+ ['check','명단 점검 · 1지역 2팀','1지역 2팀 명단 대조 툴','https://check-ten-mu.vercel.app/','팀'],
+ ['check','미예 점검 명단','NOVA AGENT · 점검 명단','https://1n-gold.vercel.app/','구역'],
+ ['cusmo','CUSMO_DJ Studio','각인 커스텀 제품 스튜디오','https://cusmo-custom.vercel.app/#product','1차']
 ].map(function(a,i){var o={id:'b'+i,cat:a[0],title:a[1],desc:a[2],url:a[3],builtin:true,hidden:false};if(a[4])o.group=a[4];if(LOCKS[a[3]])o.lock=LOCKS[a[3]];return o});
 /* groups shown as small sub-headings inside a space (말씀 광장: 복음방 → 구역 예배 → 시험) */
-var GROUPS={word:['복음방','구역 예배','시험'],utopia:['COSMO','Sock']};
+var GROUPS={paper:['노방','1차','2차'],cusmo:['노방','1차'],check:['합자폼','구역','팀'],word:['복음방','구역 예배','시험'],utopia:['Sock']};
+/* built-in links that moved to another space: saved copies still in the old space follow them */
+var LINK_MOVE={b10:'utopia'};
 var LINK_KEY='djcustom-links-v57';
 /* built-in links whose old address/name were replaced: update saved copies the visitor hasn't edited */
 var LINK_PATCH={b4:{oldUrl:['https://people-space-enneagram-print-green-lime.vercel.app/','https://people-space-earth-trip.vercel.app/'],oldTitle:['사람과 공간 간의 관계 통계용','사람과 공간 · 지구 여행']}};
@@ -1133,6 +1136,7 @@ function loadLinks(){
       if(!s.builtin)return;var d=DEFAULT_LINKS.filter(function(x){return x.id===s.id})[0];if(!d)return;
       var pt=LINK_PATCH[s.id];
       if(pt){if(pt.oldUrl.indexOf(s.url)>=0){s.url=d.url;s.desc=d.desc}if(pt.oldTitle.indexOf(s.title)>=0)s.title=d.title}
+      if(LINK_MOVE[s.id]===s.cat)s.cat=d.cat;
       if(d.group&&s.cat===d.cat)s.group=d.group;
       if(d.lock){s.lock=d.lock;if(/0314/.test(s.desc||''))s.desc=d.desc}else delete s.lock;
     });
